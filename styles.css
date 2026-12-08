@@ -136,6 +136,10 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 .75rem; }
 .chip .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
 .card h2 { font-size: 1.9rem; margin: 0 0 .25rem; }
 .card .actor { color: var(--muted); margin: 0 0 1rem; }
+.card .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: 0 0 1rem; }
+.card .stat { background: var(--panel-2); border-radius: 8px; padding: .45rem .55rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
+.card .stat dt { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; }
+.card .stat dd { margin: 0; font-family: 'Oswald', Arial, sans-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
 .card .place { display: flex; gap: .5rem; align-items: flex-start; font-weight: 700; margin: 0 0 .25rem; }
 .card .place svg { flex: none; margin-top: .25rem; }
 .card .approx { font-size: .85rem; color: var(--muted); margin: 0 0 1rem 1.6rem; font-style: italic; }
@@ -201,6 +205,8 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 .75rem; }
 /* ---------- Legend & hint ---------- */
 .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1rem 0 .25rem; }
 .legend li { display: flex; align-items: center; gap: .5rem; }
+.legend .legend-web { display: inline-flex; color: var(--text); }
+.legend .legend-web svg { width: 20px; height: 20px; }
 .legend .dot { width: 1rem; height: 1rem; border-radius: 50%; background: var(--c); border: 2px solid #F6F2EA; }
 .hint { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
 kbd { font-family: inherit; background: var(--panel-2); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .35rem; }

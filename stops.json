@@ -11,10 +11,15 @@
       "lng": -73.956,
       "approximate": false,
       "fight": "The Green Goblin makes Spider-Man choose between saving Mary Jane or a cable car full of kids on the Queensboro Bridge. After that, they have their final fight in an old abandoned building on Roosevelt Island.",
-      "why": "It made about $822 million worldwide, which showed that superhero movies could be huge hits years before the Marvel Cinematic Universe even started.",
+      "why": "It made about $811 million worldwide, which showed that superhero movies could be huge hits years before the Marvel Cinematic Universe even started.",
       "fact": "The cable car in this scene is based on the real Roosevelt Island Tramway, which people still ride over the East River today.",
       "clip": "hHKUBg_c9no",
-      "clipChannel": "Movieclips"
+      "clipChannel": "Movieclips",
+      "reception": {
+        "boxOffice": 811.0,
+        "rottenTomatoes": 90,
+        "cinemaScore": "A−"
+      }
     },
     {
       "id": "spider-man-2",
@@ -30,7 +35,12 @@
       "why": "It won the Oscar for Best Visual Effects, and a lot of people still rank it as one of the best superhero movies ever made.",
       "fact": "The famous train fight in this movie was actually filmed on Chicago's elevated trains, not in New York. Doc Ock's lair was a model and a set that were based on the old Pier 56.",
       "clip": "dpkINACGxh0",
-      "clipChannel": "BestClips"
+      "clipChannel": "BestClips",
+      "reception": {
+        "boxOffice": 788.4,
+        "rottenTomatoes": 93,
+        "cinemaScore": "A−"
+      }
     },
     {
       "id": "spider-man-3",
@@ -43,10 +53,15 @@
       "lng": -74.009,
       "approximate": true,
       "fight": "Venom and Sandman team up and hang Mary Jane in a web high above a construction site.",
-      "why": "It made the most money out of the three Raimi movies, almost $900 million worldwide, but critics didn't like how many villains were crammed into it.",
+      "why": "It made the most money out of the three Raimi movies, almost $890 million worldwide, but critics didn't like how many villains were crammed into it.",
       "fact": "The construction site was made with computer graphics, so it isn't a real place you can go to. Some of the street scenes were filmed in Cleveland, Ohio.",
       "clip": "fDcuWT6EMqQ",
-      "clipChannel": "TopMovieClips"
+      "clipChannel": "TopMovieClips",
+      "reception": {
+        "boxOffice": 887.5,
+        "rottenTomatoes": 62,
+        "cinemaScore": "B+"
+      }
     },
     {
       "id": "amazing-spider-man",
@@ -62,7 +77,12 @@
       "why": "It retold Spider-Man's origin story only ten years after the first movie, this time with Andrew Garfield and Emma Stone.",
       "fact": "Oscorp Tower doesn't exist. It's a fake skyscraper that was added to the Manhattan skyline with visual effects.",
       "clip": "miFDbqnZKBo",
-      "clipChannel": "TopMovieClips"
+      "clipChannel": "TopMovieClips",
+      "reception": {
+        "boxOffice": 758.7,
+        "rottenTomatoes": 71,
+        "cinemaScore": "A−"
+      }
     },
     {
       "id": "amazing-spider-man-2",
@@ -75,11 +95,16 @@
       "lng": -73.9855,
       "approximate": false,
       "fight": "Electro's first big fight with Spider-Man knocks out all of the screens in Times Square.",
-      "why": "It made about $709 million worldwide, which is the least of any live-action Spider-Man movie, and Sony canceled its plans for more sequels after it.",
+      "why": "It made about $728 million worldwide, which is the least of any live-action Spider-Man movie, and Sony canceled its plans for more sequels after it.",
       "fact": "Times Square is the fight most people remember, but the final battles in the movie happen at a power plant and a clock tower, and both of those were made up for the movie.",
       "clip": "1W5LofDknC4",
       "clipChannel": "KinoCheck Superheroes",
-      "clipEnd": 180
+      "clipEnd": 180,
+      "reception": {
+        "boxOffice": 728.2,
+        "rottenTomatoes": 51,
+        "cinemaScore": "B+"
+      }
     },
     {
       "id": "homecoming",
@@ -95,7 +120,12 @@
       "why": "It was the first solo Spider-Man movie in the Marvel Cinematic Universe, which happened after Sony agreed to share the character with Marvel Studios.",
       "fact": "Most of Homecoming was actually filmed in and around Atlanta, Georgia, not New York.",
       "clip": "sR_tidD4M_8",
-      "clipChannel": "Movieclips"
+      "clipChannel": "Movieclips",
+      "reception": {
+        "boxOffice": 881.0,
+        "rottenTomatoes": 92,
+        "cinemaScore": "A"
+      }
     },
     {
       "id": "into-the-spider-verse",
@@ -112,7 +142,12 @@
       "why": "It won the Oscar for Best Animated Feature, and it made Miles Morales, an Afro-Latino Spider-Man, the main character of a movie.",
       "fact": "The animators mixed computer animation with hand-drawn comic book dots and lines, and a lot of animated movies have copied that style since then.",
       "clip": "DW2PZSrdZYo",
-      "clipChannel": "KinoCheck"
+      "clipChannel": "KinoCheck",
+      "reception": {
+        "boxOffice": 394.9,
+        "rottenTomatoes": 97,
+        "cinemaScore": "A+"
+      }
     },
     {
       "id": "far-from-home",
@@ -129,7 +164,12 @@
       "why": "It was the first Spider-Man movie to make more than $1 billion worldwide.",
       "fact": "It's the only live-action Spider-Man movie where the final fight happens outside of New York.",
       "clip": "3TT8i6aZ1FQ",
-      "clipChannel": "KinoCheck Superheroes"
+      "clipChannel": "KinoCheck Superheroes",
+      "reception": {
+        "boxOffice": 1132.7,
+        "rottenTomatoes": 91,
+        "cinemaScore": "A"
+      }
     },
     {
       "id": "no-way-home",
@@ -146,7 +186,12 @@
       "fact": "The statue is covered in scaffolding in the movie because it's being fitted with a giant Captain America shield.",
       "clip": "XYSpL4zE6m0",
       "clipChannel": "JoBlo Superheroes",
-      "clipEnd": 180
+      "clipEnd": 180,
+      "reception": {
+        "boxOffice": 1921.4,
+        "rottenTomatoes": 93,
+        "cinemaScore": "A+"
+      }
     },
     {
       "id": "across-the-spider-verse",
@@ -163,7 +208,12 @@
       "why": "It made about $690 million worldwide, which is way more than the first one, and it was nominated for the Oscar for Best Animated Feature.",
       "fact": "It ends on a cliffhanger, and the story is supposed to finish in Beyond the Spider-Verse.",
       "clip": "0gtODa2qRzs",
-      "clipChannel": "KinoCheck Family"
+      "clipChannel": "KinoCheck Family",
+      "reception": {
+        "boxOffice": 690.8,
+        "rottenTomatoes": 95,
+        "cinemaScore": "A"
+      }
     },
     {
       "id": "brand-new-day",
@@ -180,7 +230,12 @@
       "fact": "The New York fight was reportedly filmed at an old prison in Dorset, England. It's also kind of cool that the map ends on the same island where it started in 2002.",
       "clip": "TjNWoHEqXIY",
       "clipChannel": "FilmIsNow Epic Scenes",
-      "clipEnd": 180
+      "clipEnd": 180,
+      "reception": {
+        "boxOffice": 2533.1,
+        "rottenTomatoes": 90,
+        "cinemaScore": "A"
+      }
     }
   ],
   "series": {

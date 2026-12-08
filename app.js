@@ -130,29 +130,99 @@
     return steps;
   }
 
-  // A corner spider web that fans out toward the upper right; it is rotated to face the travel direction.
-  var WEB_SVG = (function () {
-    var ox = 4, oy = 20, angles = [-90, -67.5, -45, -22.5, 0], rings = [6, 11, 16];
+  // ---------- Web prints and emblems, one style per Spider-Man ----------
+  // Every web print is a corner web that fans out toward the upper right (it gets rotated to
+  // face the direction of travel). Each film series draws it a little differently:
+  //   raimi   - Tobey's webs come out of his body, so they're soft and droopy.
+  //   amazing - Andrew builds his own web-shooters, so his webs are thin, straight and precise.
+  //   mcu     - Tom's Stark suit makes sharp, geometric webs with little tech nodes.
+  //   verse   - Miles's webs look like a misprinted comic book, with pink and blue offsets.
+  var WEB_SVGS = (function () {
+    var ox = 4, oy = 20;
     function pt(r, a) { var t = a * Math.PI / 180; return [ox + r * Math.cos(t), oy + r * Math.sin(t)]; }
-    var d = '';
-    angles.forEach(function (a) { var p = pt(18, a); d += 'M' + ox + ' ' + oy + 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
-    rings.forEach(function (r) {
-      for (var i = 0; i < angles.length - 1; i++) {
-        var a = pt(r, angles[i]), b = pt(r, angles[i + 1]);
-        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-        var cx = mx + (ox - mx) * 0.18, cy = my + (oy - my) * 0.18;   // strands sag toward the corner
-        d += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
-      }
-    });
-    return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d +
-      '" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    function f(n) { return n.toFixed(1); }
+
+    // radials: angles of the spokes; rings: radii; sag: how much each strand droops toward
+    // the corner (0 = straight, negative = bows outward).
+    function webPath(angles, rings, len, sag) {
+      var d = '';
+      angles.forEach(function (a) { var p = pt(len, a); d += 'M' + ox + ' ' + oy + 'L' + f(p[0]) + ' ' + f(p[1]); });
+      rings.forEach(function (r) {
+        for (var i = 0; i < angles.length - 1; i++) {
+          var a = pt(r, angles[i]), b = pt(r, angles[i + 1]);
+          var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          var cx = mx + (ox - mx) * sag, cy = my + (oy - my) * sag;
+          d += 'M' + f(a[0]) + ' ' + f(a[1]) + 'Q' + f(cx) + ' ' + f(cy) + ' ' + f(b[0]) + ' ' + f(b[1]);
+        }
+      });
+      return d;
+    }
+    function svg(inner) {
+      return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
+    }
+    function stroke(d, w, color, extra) {
+      return '<path d="' + d + '" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + w +
+        '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>';
+    }
+
+    var five = [-90, -67.5, -45, -22.5, 0];
+    var four = [-90, -60, -30, 0];
+
+    // Tech nodes: small diamonds where the outer ring meets each spoke.
+    var nodes = four.map(function (a) {
+      var p = pt(14, a);
+      return 'M' + f(p[0]) + ' ' + f(p[1] - 2.4) + 'L' + f(p[0] + 2.4) + ' ' + f(p[1]) + 'L' + f(p[0]) + ' ' + f(p[1] + 2.4) + 'L' + f(p[0] - 2.4) + ' ' + f(p[1]) + 'Z';
+    }).join('');
+
+    var droopy = webPath(five, [6, 11, 16], 18, 0.3);
+    return {
+      raimi: svg(stroke(droopy, 1.5)),
+      amazing: svg(stroke(webPath(five, [5, 9, 13, 17], 19, 0), 0.9) +
+        '<circle cx="' + ox + '" cy="' + oy + '" r="2.2" fill="currentColor"/>'),
+      mcu: svg(stroke(webPath(four, [7, 14], 18, -0.12), 1.3) + '<path d="' + nodes + '" fill="currentColor"/>'),
+      verse: svg(stroke(droopy, 1.4, '#49D6E8', ' transform="translate(-1.4 1)"') +
+        stroke(droopy, 1.4, '#E84A9C', ' transform="translate(1.4 -1)"') +
+        stroke(droopy, 1.1))
+    };
+  })();
+
+  // The little Spider-Man that travels along the trail wears a spider emblem from his own era.
+  // These are simple drawings inspired by each suit, not the real logos.
+  var EMBLEMS = (function () {
+    function badge(bg, ring, spider) {
+      return '<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">' +
+        '<circle cx="14" cy="14" r="12" fill="' + bg + '" stroke="' + ring + '" stroke-width="2"/>' + spider + '</svg>';
+    }
+    function legs(d, color, w) {
+      return '<g stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="' + d + '"/></g>';
+    }
+    return {
+      // Raimi: a small body with long, thin, curving legs.
+      raimi: badge('#C1121F', '#F6F2EA',
+        legs('M12.5 11Q9 8 8 5M15.5 11Q19 8 20 5M12 13Q8 11.5 5 12.5M16 13Q20 11.5 23 12.5M12 15.5Q8 17 5.5 19.5M16 15.5Q20 17 22.5 19.5M12.5 17.5Q10 20 9.5 23M15.5 17.5Q18 20 18.5 23', '#111', 1.1) +
+        '<ellipse cx="14" cy="12" rx="1.6" ry="1.9" fill="#111"/><ellipse cx="14" cy="16" rx="1.9" ry="2.6" fill="#111"/>'),
+      // Amazing: a long, skinny spider on a red-and-blue badge.
+      amazing: badge('#C1121F', '#2E6FD1',
+        legs('M13 10 10 4.5M15 10l3-5.5M12.5 12.5 6 10M15.5 12.5 22 10M12.5 15 6 18M15.5 15 22 18M13 17.5l-3 5.5M15 17.5l3 5.5', '#111', 1.3) +
+        '<ellipse cx="14" cy="11" rx="1.5" ry="2" fill="#111"/><ellipse cx="14" cy="16" rx="1.5" ry="3.6" fill="#111"/>'),
+      // MCU: a compact spider with sharp, bent legs.
+      mcu: badge('#B3121D', '#F6F2EA',
+        legs('M12.5 11.5 10 9.5 9 6M15.5 11.5 18 9.5 19 6M12 13.5 8.5 13 6.5 10.5M16 13.5 19.5 13 21.5 10.5M12 15 8.5 16 6.5 18.5M16 15l3.5 1 2 2.5M12.5 16.5 10.5 19 10.5 22M15.5 16.5 17.5 19 17.5 22', '#111', 1.4) +
+        '<path d="M14 9.5 15.6 12 14 13.4 12.4 12Z" fill="#111"/><path d="M14 13.6 16.2 15.6 14 19.6 11.8 15.6Z" fill="#111"/>'),
+      // Spider-Verse (Miles): a black suit with a red spider and a pink and blue misprint.
+      verse: badge('#151515', '#F6F2EA',
+        legs('M12.5 11 9 6.5M15.5 11 19 6.5M12 13 6 12M16 13 22 12M12 15.5 6.5 18.5M16 15.5 21.5 18.5M12.5 17.5 10 22M15.5 17.5 18 22', '#49D6E8', 1.6).replace('<g ', '<g transform="translate(-0.9 0.6)" ') +
+        legs('M12.5 11 9 6.5M15.5 11 19 6.5M12 13 6 12M16 13 22 12M12 15.5 6.5 18.5M16 15.5 21.5 18.5M12.5 17.5 10 22M15.5 17.5 18 22', '#E5383B', 1.6) +
+        '<ellipse cx="13.1" cy="12.6" rx="2" ry="2.2" fill="#49D6E8"/><ellipse cx="13.1" cy="17" rx="2.4" ry="3" fill="#49D6E8"/>' +
+        '<ellipse cx="14" cy="12" rx="2" ry="2.2" fill="#E5383B"/><ellipse cx="14" cy="16.4" rx="2.4" ry="3" fill="#E5383B"/>')
+    };
   })();
 
   // The web logo faces up-right (-45 degrees) as drawn, so rotate it by the difference.
-  function webIcon(step, cls) {
+  function webIcon(step, cls, style) {
     return L.divIcon({
       className: 'web-step-wrap',
-      html: '<span class="web-step ' + cls + '" style="--r:' + (step.angle + 45).toFixed(1) + 'deg">' + WEB_SVG + '</span>',
+      html: '<span class="web-step ' + cls + '" style="--r:' + (step.angle + 45).toFixed(1) + 'deg">' + (WEB_SVGS[style] || WEB_SVGS.raimi) + '</span>',
       iconSize: [24, 24],
       iconAnchor: [12, 12]
     });
@@ -165,34 +235,27 @@
     state.layers = [];
   }
 
-  function addStep(group, step, cls) {
-    L.marker(step.ll, { icon: webIcon(step, cls), interactive: false, keyboard: false }).addTo(group);
+  function addStep(group, step, cls, style) {
+    L.marker(step.ll, { icon: webIcon(step, cls, style), interactive: false, keyboard: false }).addTo(group);
   }
 
-  // A finished trip drawn all at once.
-  function drawStaticLeg(targetMap, from, to, bright, minSteps) {
+  // A finished trip drawn all at once. Each trip uses the web print of the movie it leads to.
+  function drawStaticLeg(targetMap, from, to, bright, minSteps, style) {
     var group = track(L.layerGroup().addTo(targetMap));
-    buildSteps(from, to, minSteps).forEach(function (s) { addStep(group, s, bright ? 'bright' : 'faint'); });
+    buildSteps(from, to, minSteps).forEach(function (s) { addStep(group, s, bright ? 'bright' : 'faint', style); });
   }
 
   function drawStaticLegs(upto, brightLeg) {
-    for (var k = 1; k <= upto; k++) drawStaticLeg(map, pos(k - 1), pos(k), k === brightLeg);
+    for (var k = 1; k <= upto; k++) drawStaticLeg(map, pos(k - 1), pos(k), k === brightLeg, 0, state.stops[k].series);
   }
 
-  var SPIDER_SVG =
-    '<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">' +
-    '<circle cx="14" cy="14" r="12" fill="#C1121F" stroke="#F6F2EA" stroke-width="2"/>' +
-    '<g stroke="#111" stroke-width="1.6" stroke-linecap="round" fill="none">' +
-    '<path d="M12 11 8 7M16 11l4-4M11.5 13.5 6 12.5M16.5 13.5l5.5-1M11.5 15.5 6 17.5M16.5 15.5l5.5 2M12 17.5 8.5 21.5M16 17.5l3.5 4"/></g>' +
-    '<ellipse cx="14" cy="12" rx="2" ry="2.2" fill="#111"/><ellipse cx="14" cy="16.3" rx="2.4" ry="3" fill="#111"/></svg>';
-
   // Spider-Man hops from web to web, stamping each one down as he lands on it.
-  function animateSteps(targetMap, from, to, token, minSteps) {
+  function animateSteps(targetMap, from, to, token, minSteps, style) {
     var steps = buildSteps(from, to, minSteps);
     var group = track(L.layerGroup().addTo(targetMap));
     var points = [L.latLng(from)].concat(steps.map(function (s) { return s.ll; })).concat([L.latLng(to)]);
     var hero = L.marker(points[0], {
-      icon: L.divIcon({ className: 'swinger', html: SPIDER_SVG, iconSize: [30, 30], iconAnchor: [15, 15] }),
+      icon: L.divIcon({ className: 'swinger', html: EMBLEMS[style] || EMBLEMS.raimi, iconSize: [30, 30], iconAnchor: [15, 15] }),
       interactive: false, keyboard: false, zIndexOffset: 2000
     }).addTo(group);
 
@@ -212,7 +275,7 @@
 
         // Stamp every web he has reached so far.
         var reached = elapsed >= total ? steps.length : Math.min(steps.length, h);
-        while (placed < reached) { addStep(group, steps[placed], 'bright pop'); placed++; }
+        while (placed < reached) { addStep(group, steps[placed], 'bright pop', style); placed++; }
 
         // Move in a small hop (a little arc upward) between the two webs.
         var a = targetMap.project(points[h]), b = targetMap.project(points[h + 1]);
@@ -396,6 +459,41 @@
       '<p>When he gets to a stop, a clip of the fight pops up next to the pin and starts playing. All of the details about that movie will show up over here.</p>';
   }
 
+  // ---------- Box office and ratings ----------
+  // Each stop can have a "reception" entry in stops.json. Anything I couldn't confirm is left
+  // out and shows as a dash.
+
+  function money(m) {
+    if (m == null) return null;
+    return m >= 1000 ? '$' + (m / 1000).toFixed(2).replace(/0$/, '') + ' billion' : '$' + Math.round(m) + ' million';
+  }
+  function moneyShort(m) {
+    if (m == null) return null;
+    return m >= 1000 ? '$' + (m / 1000).toFixed(2).replace(/0$/, '') + 'B' : '$' + Math.round(m) + 'M';
+  }
+
+  function receptionStats(s) {
+    var r = s.reception || {};
+    return [
+      { value: moneyShort(r.boxOffice), long: money(r.boxOffice), label: 'Box office', sr: 'worldwide box office' },
+      { value: r.rottenTomatoes == null ? null : r.rottenTomatoes + '%', long: r.rottenTomatoes == null ? null : r.rottenTomatoes + '%', label: 'Rotten Tomatoes', sr: 'critics score on Rotten Tomatoes' },
+      { value: r.cinemaScore || null, long: r.cinemaScore || null, label: 'Cinema&shy;Score', sr: 'CinemaScore from audiences' }
+    ];
+  }
+
+  function statStrip(s) {
+    return '<dl class="stats" aria-label="How the movie did">' + receptionStats(s).map(function (st) {
+      return '<div class="stat"><dt>' + st.label + '</dt><dd>' +
+        (st.value ? esc(st.value) : '<span aria-label="not available">—</span>') + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function statLine(s) {
+    var parts = receptionStats(s).filter(function (st) { return st.long; })
+      .map(function (st) { return esc(st.long) + ' ' + st.sr; });
+    return parts.length ? '<p><b>How it did:</b> ' + parts.join(' · ') + '</p>' : '';
+  }
+
   function renderStop(i) {
     var s = state.stops[i];
     var series = state.series[s.series];
@@ -407,6 +505,7 @@
       '<span class="chip" style="--c:' + series.color + '"><span class="dot"></span>' + esc(series.name) + '</span></p>' +
       '<h2 id="card-title">' + esc(s.title) + ' <span style="font-weight:400">(' + s.year + ')</span></h2>' +
       '<p class="actor">Starring ' + esc(s.actor) + '</p>' +
+      statStrip(s) +
       '<p class="place">' + PIN_SVG + '<span>' + esc(s.place) + '</span></p>' + approx +
       '<div class="clip-box"><button type="button" class="btn btn-quiet btn-clip" data-clip aria-controls="clip-pop">▶ Replay the fight clip</button>' +
       '<p class="clip-credit">Clip: ' + esc(s.clipChannel) + ' on YouTube</p></div>' +
@@ -476,7 +575,7 @@
       // Jump straight there: show the trail off the map and the finished trail into Tower Bridge.
       map.fitBounds(L.latLngBounds([pos(Math.max(0, target - 1)), VIEW_EDGE]), { padding: [60, 60], animate: false });
       showLondon(stop);
-      drawStaticLeg(state.londonMap, LONDON_ENTRY, L.latLng(stop.lat, stop.lng), true, 5);
+      drawStaticLeg(state.londonMap, LONDON_ENTRY, L.latLng(stop.lat, stop.lng), true, 5, stop.series);
       arriveClip(token);
     } else {
       map.setView(arrivalCenter(pos(target)), STOP_ZOOM, { animate: false });
@@ -498,7 +597,7 @@
     if (token !== state.token) return;
 
     // 2. Follow the web footprints.
-    var finished = await animateSteps(map, from, to, token);
+    var finished = await animateSteps(map, from, to, token, 0, stop.series);
     if (!finished || token !== state.token) return;
 
     // 3. Arrive, then pop up the fight clip.
@@ -506,7 +605,7 @@
       showLondon(stop);
       await wait(300);
       if (token !== state.token) return;
-      if (!(await animateSteps(state.londonMap, LONDON_ENTRY, L.latLng(stop.lat, stop.lng), token, 5))) return;
+      if (!(await animateSteps(state.londonMap, LONDON_ENTRY, L.latLng(stop.lat, stop.lng), token, 5, stop.series))) return;
     } else {
       if (stop.portal) portalBurst(to);
       await wait(150);
@@ -550,6 +649,7 @@
       return '<li style="--c:' + series.color + '">' +
         '<h3>' + (i + 1) + '. ' + esc(s.title) + ' (' + s.year + ')</h3>' +
         '<p class="meta">' + esc(series.name) + ' · Starring ' + esc(s.actor) + '</p>' +
+        statLine(s) +
         '<p><b>Where:</b> ' + esc(s.place) + (s.approximate ? ' (approximate location)' : '') + '</p>' +
         '<p><b>The fight:</b> ' + esc(s.fight) + '</p>' +
         '<p><b>Why it matters:</b> ' + esc(s.why) + '</p>' +
@@ -584,7 +684,8 @@
   function buildLegend() {
     var items = Object.keys(state.series).map(function (k) {
       var s = state.series[k];
-      return '<li><span class="dot" style="--c:' + s.color + '"></span>' + esc(s.name) + ' (' + s.years + ')</li>';
+      return '<li><span class="dot" style="--c:' + s.color + '"></span><span class="legend-web">' + WEB_SVGS[k] + '</span>' +
+        esc(s.name) + ' (' + s.years + ')</li>';
     });
     items.push('<li><span class="dot" style="--c:transparent;border-style:dashed"></span>Dashed outline: approximate location</li>');
     items.push('<li><span class="dot" style="--c:transparent;border-color:#49D6E8;box-shadow:0 0 6px #E84A9C"></span>Glowing ring: other universes</li>');
